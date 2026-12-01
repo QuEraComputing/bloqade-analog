@@ -17,6 +17,7 @@ nav:
     - index.md
     - Migration Guide to Bloqade Analog: home/migration.md
     - Quickstart: home/quick_start.md
+    - Emulation: home/emulation.md
     - Background: home/background.md
     - Gotchas: home/gotchas.md
     - Contributing: contributing/
