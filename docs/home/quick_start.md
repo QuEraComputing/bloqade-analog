@@ -238,6 +238,8 @@ Here we say we want to the program to be run and measurements obtained 1000 time
 results = your_program.bloqade.python().run(1000)
 ```
 
+See [Emulation](emulation.md) for reading results, parameter sweeps, blockade subspaces and other emulator options.
+
 !!! note
     If your atoms are particularly close together or the ODE solver gives you the following message:
 
