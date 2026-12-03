@@ -136,12 +136,13 @@ class CustomRemoteTaskABC(abc.ABC):
         return self._task_result_ir
 
     @task_result_ir.setter
-    def set_task_result(self, task_result):
+    def task_result_ir(self, task_result: QuEraTaskResults | None):
         self._task_result_ir = task_result
 
     @property
     @abc.abstractmethod
-    def task_id(self) -> str:
+    def task_id(self) -> Optional[str]:
+        """The task ID, or `None` if the task has not been submitted."""
         pass
 
     @property
