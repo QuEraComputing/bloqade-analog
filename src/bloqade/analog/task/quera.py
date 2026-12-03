@@ -54,7 +54,10 @@ class QuEraTask(RemoteTask):
 
     def fetch(self) -> "QuEraTask":
         # non-blocking, pull only when its completed
-        if self.task_result_ir.task_status is QuEraTaskStatusCode.Unsubmitted:
+        if (
+            self.task_result_ir is None
+            or self.task_result_ir.task_status is QuEraTaskStatusCode.Unsubmitted
+        ):
             raise ValueError("Task ID not found.")
 
         if self.task_result_ir.task_status in [

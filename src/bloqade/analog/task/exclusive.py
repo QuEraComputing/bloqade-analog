@@ -6,7 +6,7 @@ import uuid
 from dataclasses import field, dataclass
 
 from requests import get, request
-from beartype.typing import Dict
+from beartype.typing import Dict, Optional
 
 from bloqade.analog.serialize import Serializer
 from bloqade.analog.task.base import Geometry, CustomRemoteTaskABC
@@ -243,8 +243,14 @@ class ExclusiveRemoteTask(CustomRemoteTaskABC):
             )
         return self
 
+    def _is_unsubmitted(self) -> bool:
+        return (
+            self._task_result_ir is None
+            or self._task_result_ir.task_status is QuEraTaskStatusCode.Unsubmitted
+        )
+
     def fetch(self):
-        if self._task_result_ir.task_status is QuEraTaskStatusCode.Unsubmitted:
+        if self._is_unsubmitted():
             raise ValueError("Task ID not found.")
 
         if self._task_result_ir.task_status in [
@@ -273,7 +279,7 @@ class ExclusiveRemoteTask(CustomRemoteTaskABC):
         """
 
         while True:
-            if self._task_result_ir.task_status is QuEraTaskStatusCode.Unsubmitted:
+            if self._is_unsubmitted():
                 raise ValueError("Task ID not found.")
 
             if self._task_result_ir.task_status in [
@@ -343,8 +349,7 @@ class ExclusiveRemoteTask(CustomRemoteTaskABC):
         return self._task_ir
 
     @property
-    def task_id(self) -> str:
-        assert isinstance(self._task_id, str), "Task ID is not set"
+    def task_id(self) -> Optional[str]:
         return self._task_id
 
     @property
