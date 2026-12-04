@@ -13,6 +13,7 @@ classifiers = [
     "License :: OSI Approved :: Apache Software License",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
+    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -37,7 +38,7 @@ dependencies = [
     "plum-dispatch>=2.2.2",
     "numba>=0.61.0",
 ]
-requires-python = ">=3.11"
+requires-python = ">=3.10"
 readme = "README.md"
 license = {text = "Apache License 2.0"}
 
@@ -84,8 +85,8 @@ exclude = [
     "node_modules",
     "venv",
 ]
-# Assume Python 3.11.
-target-version = "py311"
+# Assume Python 3.10.
+target-version = "py310"
 
 [tool.ruff.lint]
 # Pin the rule set explicitly: ruff 0.17 expanded its default selection,
